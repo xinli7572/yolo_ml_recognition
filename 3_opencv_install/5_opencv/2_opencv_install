@@ -1,0 +1,38 @@
+#!/bin/sh
+
+path=$PWD
+
+
+chmod -R 777 /usr/src
+
+ln -s /usr/src/so/lib/libavcodec.so.58   /usr/src/debian_install/installer/opencv-3.4.10/build/lib/libavcodec.so.58
+ln -s /usr/src/so/lib/libavformat.so.58  /usr/src/debian_install/installer/opencv-3.4.10/build/lib/libavformat.so.58
+ln -s /usr/src/so/lib/libavutil.so.56    /usr/src/debian_install/installer/opencv-3.4.10/build/lib/libavutil.so.56
+ln -s /usr/src/so/lib/libswscale.so.5    /usr/src/debian_install/installer/opencv-3.4.10/build/lib/libswscale.so.5
+ln -s /usr/src/so/lib/libswresample.so.3 /usr/src/debian_install/installer/opencv-3.4.10/build/lib/libswresample.so.3
+
+ln -s /usr/src/so/lib/libx264.so.157     /usr/src/debian_install/installer/opencv-3.4.10/build/lib/libx264.so.157
+ln -s /usr/src/so/lib/libx265.so         /usr/src/debian_install/installer/opencv-3.4.10/build/lib/libx265.so
+
+ln -s /usr/src/so/lib/libfdk-aac.so.2         /usr/src/debian_install/installer/opencv-3.4.10/build/lib/libfdk-aac.so.2
+
+cd $path
+
+cp -r hpp/*                              /usr/src/debian_install/installer/opencv-3.4.10/opencv_contrib-3.4.10/modules/xfeatures2d/test/
+cp -r features2d/                        /usr/src/debian_install/installer/opencv-3.4.10/build/
+cp -r opencv2/*                          /usr/src/debian_install/installer/opencv-3.4.10/build/opencv2/
+
+cd /usr/src/debian_install/installer/opencv-3.4.10/build
+
+# set ffmpeg path
+export PKG_CONFIG_LIBDIR=/usr/src/so/lib/pkgconfig
+
+make
+# make install
+
+
+
+
+
+
+

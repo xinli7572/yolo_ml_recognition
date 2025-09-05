@@ -1,0 +1,23 @@
+#!/bin/sh
+
+
+
+
+tar xvf ffmpeg-4.1.3.tar.bz2   -C     /usr/src/debian_install/installer
+
+export PKG_CONFIG_LIBDIR=/usr/src/so/lib/pkgconfig
+
+
+cd /usr/src/debian_install/installer/ffmpeg-4.1.3/
+
+
+./configure --prefix=/usr/src/so --enable-shared --enable-static --disable-debug --enable-gpl --enable-libx264 --extra-cflags=-I/usr/src/so/include --extra-ldflags=-L/usr/src/so/lib --enable-libfdk-aac --extra-cflags=-I/usr/src/so/include --extra-ldflags=-L/usr/src/so/lib --extra-libs=-ldl --enable-nonfree --disable-x86asm --enable-ffmpeg 
+
+make
+make install
+
+
+#/usr/src/so/lib/pkgconfig/x265.pc
+#Libs: -L${libdir} -lx265 -lm
+#Libs: -L${libdir} -lx265 -lpthread -lm(no usr)
+

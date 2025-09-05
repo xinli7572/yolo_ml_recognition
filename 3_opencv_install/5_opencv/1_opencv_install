@@ -1,0 +1,66 @@
+#!/bin/sh
+
+
+path=$PWD
+
+apt-get install libgtk2.0-dev pkg-config
+
+tar -zxvf opencv-3.4.10.tar.gz        -C   /usr/src/debian_install/installer
+tar -xvf opencv_contrib-3.4.10.tar    -C   /usr/src/debian_install/installer
+
+chmod -R 777 /usr/src
+
+mv /usr/src/debian_install/installer/opencv_contrib-3.4.10 /usr/src/debian_install/installer/opencv-3.4.10
+
+cd $path
+cp lx/*                                            /usr/src/debian_install/installer/opencv-3.4.10/opencv_contrib-3.4.10/modules/xfeatures2d/src
+
+cp cpp/test_features2d.cpp                        /usr/src/debian_install/installer/opencv-3.4.10/opencv_contrib-3.4.10/modules/xfeatures2d/test/
+cp cpp/test_rotation_and_scale_invariance.cpp     /usr/src/debian_install/installer/opencv-3.4.10/opencv_contrib-3.4.10/modules/xfeatures2d/test/
+
+
+mv /usr/src/debian_install/installer/opencv-3.4.10/3rdparty/ippicv/ippicv.cmake     /usr/src/debian_install/installer/opencv-3.4.10/3rdparty/ippicv/ippicv.cmake.bak
+cp ippicv.cmake                                                                      /usr/src/debian_install/installer/opencv-3.4.10/3rdparty/ippicv/
+cp ippicv_2019_lnx_intel64_general_20180723.tgz                                      /usr/src/debian_install/installer/opencv-3.4.10/3rdparty/ippicv/
+
+
+tar xvf cmake-3.16.3-Linux-x86_64.tar.gz  -C /usr/src/debian_install/installer
+
+chmod -R 777 /usr/src
+
+cd /usr/src/debian_install/installer/opencv-3.4.10
+mkdir build
+chmod -R 777 /usr/src
+
+cd build
+
+# set ffmpeg path
+export PKG_CONFIG_LIBDIR=/usr/src/so/lib/pkgconfig
+
+
+
+/usr/src/debian_install/installer/cmake-3.16.3-Linux-x86_64/bin/cmake-gui
+
+
+# while is ths source code = /usr/src/debian_install/installer/opencv-3.4.10
+# while to build the binaries = /usr/src/debian_install/installer/opencv-3.4.10/build
+# configure => Specify options for Unix Makefiles
+# Use default native compilers => finish             
+# generate
+
+#BUILD_OPENEXR   -
+#WITH_1394       -
+#WITH_CUDA       -
+#WITH_GSTREAMER  -
+#UILD_ZLIB       +
+#CMAKE_INSTALL_PREFIX = /usr/src/so
+# OPENCV_EXTRA_MODULES_PATH = /usr/src/debian_install/installer/opencv-3.4.10/opencv_contrib-3.4.10/modules
+#CMAKE_BUILD_TYPE=Release
+#WITH_TBB=ON
+#WITH_V4L=ON
+#INSTALL_C_EXAMPLES=ON
+#BUILD_EXAMPLES=ON
+#WITH_GTK=ON
+#WITH_GTK_2_x=ON
+#WITH_OPENGL=ON
+

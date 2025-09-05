@@ -1,0 +1,25 @@
+#!/bin/sh
+
+path=$PWD
+
+
+
+tar xvf x264-snapshot-20190714-2245.tar.bz2 -C /usr/src/debian_install/installer
+cd /usr/src/debian_install/installer/x264-snapshot-20190714-2245
+
+./configure --enable-shared --enable-static --disable-opencl --disable-asm --prefix=/usr/src/so
+
+mv config.mak config.mak.bak
+
+
+cd $path
+cp config.mak /usr/src/debian_install/installer/x264-snapshot-20190714-2245/
+
+cd /usr/src/debian_install/installer/x264-snapshot-20190714-2245
+
+make
+make install
+
+
+
+

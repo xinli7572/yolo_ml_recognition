@@ -1,0 +1,14 @@
+
+
+
+apt-get install build-essential
+apt-get install build-essential libgl1-mesa-dev
+apt-get install libglew-dev libsdl2-dev libsdl2-image-dev libglm-dev libfreetype6-dev
+apt-get install libglfw3-dev libglfw3
+apt-get install libsoil-dev libglm-dev libassimp-dev libglew-dev libglfw3-dev libxinerama-dev libxcursor-dev  libxi-dev libgl1-mesa-dev xorg-dev
+apt-get install freeglut3-dev
+
+
+将include 放入 so inclue中
+-I/usr/src/so/include/opengl
+

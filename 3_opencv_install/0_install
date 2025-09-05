@@ -1,0 +1,14 @@
+#!/bin/sh
+
+
+
+apt-get update
+
+#apt-get install cinnamon
+
+apt-get install build-essential
+
+apt-get install pkg-config
+
+ 
+#/usr/src/so/bin/ffmpeg -i  "rtsp://admin:admin123@192.168.10.117:554/h265/ch1/main/av_stream" -vcodec copy -an -f flv "rtmp://192.168.10.177/live/555"
